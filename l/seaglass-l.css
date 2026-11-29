@@ -1,0 +1,93 @@
+/* Match the shared Seaglass surface to L's original screen and form markup. */
+.app.seaglass-l:has(> #calculator:not([hidden])) > .intro-module {
+  min-height: 193px;
+  padding: max(24px, env(safe-area-inset-top)) 24px 38px;
+  background: #eff4ee;
+}
+.app.seaglass-l:has(> #calculator:not([hidden])) > .intro-module h1 {
+  font-size: clamp(27px, 7.9vw, 38px);
+  line-height: 1.16;
+}
+.app.seaglass-l > .intro-module + #calculator { margin-top: -16px; --optical-gutter: 12px; }
+.app.seaglass-l:has(> #calculator[hidden]) > .intro-module {
+  min-height: 0;
+  padding: 12px var(--optical-gutter);
+  background: linear-gradient(120deg, #f5f8f1, #e4eee4);
+  border-bottom: 1px solid var(--optical-line);
+}
+.app.seaglass-l:has(> #calculator[hidden]) .copper-brand {
+  margin: 0 0 7px;
+  padding: 0;
+  border: 0;
+}
+.app.seaglass-l:has(> #calculator[hidden]) .copper-brand .company-name {
+  margin: 0;
+  font-size: 11px;
+}
+.app.seaglass-l:has(> #calculator[hidden]) .intro-module h1 {
+  font-size: 17px;
+  line-height: 1.25;
+}
+.app.seaglass-l:has(> #calculator[hidden]) .intro-module h1 span {
+  font-size: 13px;
+  margin-top: 2px;
+  color: var(--optical-muted);
+}
+.app.seaglass-l:has(> #calculator[hidden]) .intro-module p { display: none; }
+.seaglass-l #back {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--optical-line);
+}
+.seaglass-l #amount-editor {
+  border-radius: 14px;
+  background: linear-gradient(155deg, #f8fbf4, #e7f0e7);
+}
+.seaglass-l #amount-editor > summary { gap: 6px; padding: 10px 12px; }
+.seaglass-l #amount-editor > summary > div {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.seaglass-l #amount-editor > summary > div > span {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+  color: var(--optical-ink);
+}
+.seaglass-l #summary {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--optical-tint);
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.seaglass-l #amount-editor .bands { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; padding: 0 11px 11px; }
+.seaglass-l #amount-editor .bands button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.seaglass-l #amount-editor .bands button.selected {
+  border-color: #8db49d;
+  background: var(--champagne-metal);
+  color: var(--champagne-metal-ink);
+  box-shadow: inset 0 1px 0 #fcfff8, inset 0 -2px 0 #54836832, 0 3px 5px #3a715b22;
+}
+.seaglass-l #form-status:empty { display: none; }
+
+@media (max-width: 360px) {
+  .app.seaglass-l:has(> #calculator:not([hidden])) > .intro-module { padding-inline: 18px; }
+  .app.seaglass-l > .intro-module + #calculator { --optical-gutter: 9px; }
+}
+@media (max-height: 760px) {
+  .app.seaglass-l:has(> #calculator:not([hidden])) > .intro-module { min-height: 170px; padding-block: 16px 32px; }
+}
